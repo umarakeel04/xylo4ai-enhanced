@@ -1,4 +1,5 @@
 import IllustratedCard from './IllustratedCard';
+import ScrollCardGrid from './ScrollCardGrid';
 import styles from './IllustratedCards.module.css';
 
 const industries = [
@@ -36,7 +37,7 @@ const industries = [
 
 export default function IndustryCards() {
   return (
-    <div className={`${styles.grid} ${styles.industryGrid}`}>
+    <ScrollCardGrid className={styles.industryGrid}>
       {industries.map(({ id, name, description }) => (
         <IllustratedCard
           key={id}
@@ -47,6 +48,6 @@ export default function IndustryCards() {
           image={{ src: `/industries/${id}.webp`, width: 768, height: 340 }}
         />
       ))}
-    </div>
+    </ScrollCardGrid>
   );
 }

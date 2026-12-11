@@ -8,6 +8,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.motionSlot {
+  display: grid;
+  min-width: 0;
+}
+
 .card {
   --card-accent: var(--accent);
   display: flex;
@@ -17,7 +22,12 @@
   border-radius: 18px;
   background: color-mix(in srgb, var(--card-accent) 4%, var(--bg));
   box-shadow: 0 12px 28px #0002;
-  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease,
+    opacity var(--reveal-duration, .48s) ease var(--reveal-delay, 0ms),
+    translate var(--reveal-duration, .48s) cubic-bezier(.2, .65, .25, 1) var(--reveal-delay, 0ms);
 }
 
 .card[data-card="social-media"],
@@ -167,6 +177,21 @@
 .action:is(:hover, :focus-visible) .arrow {
   background: var(--card-accent);
   color: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motionSlot[data-card-offscreen] > .card:not(:focus-within) {
+    --reveal-delay: 0ms;
+    --reveal-duration: .28s;
+    opacity: 0;
+    translate: 0 26px;
+    pointer-events: none;
+  }
+
+  .motionSlot > .card:focus-within {
+    --reveal-delay: 0ms;
+    --reveal-duration: 0ms;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

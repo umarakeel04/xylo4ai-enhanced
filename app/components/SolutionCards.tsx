@@ -1,10 +1,11 @@
 import { solutions } from '../solutions';
 import IllustratedCard from './IllustratedCard';
+import ScrollCardGrid from './ScrollCardGrid';
 import styles from './IllustratedCards.module.css';
 
 export default function SolutionCards() {
   return (
-    <div className={styles.grid}>
+    <ScrollCardGrid>
       {solutions.map(({ id, name, description, shortName }) => (
         <IllustratedCard
           key={id}
@@ -19,6 +20,6 @@ export default function SolutionCards() {
           </a>
         </IllustratedCard>
       ))}
-    </div>
+    </ScrollCardGrid>
   );
 }

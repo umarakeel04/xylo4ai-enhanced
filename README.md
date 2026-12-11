@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C
 - **Solutions** (`/#solutions`) displays the four AI agents. Each card links to its matching demo.
 - **Interactive demo** (`/#demo`) accepts typed questions and offers two optional example prompts per agent. Each agent has its own conversation.
 - **Industries** (`/#industries`) presents use cases in retail and e-commerce, education, healthcare, real estate, manufacturing, and financial services.
-- **Get in touch** (`/#contact`) links to the official booking page and published contact details.
+- **Get in touch** (`/#contact`) includes the “Let’s Talk” message form, official booking page, and published contact details.
 
 Drag the 3D network to rotate it, choose one of the four agents, or focus the canvas and use the arrow keys. The pause and reset controls are available above the agent buttons. The site respects the system reduced-motion preference.
 
@@ -27,6 +27,12 @@ Drag the 3D network to rotate it, choose one of the four agents, or focus the ca
 The app works out of the box with guided replies based on sample business data. It labels each guided reply in the conversation.
 
 For generated answers, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, and restart the app. The default model is `gpt-4.1-mini`. Set `OPENAI_MODEL` to use a different Responses API model. The key stays on the server. The app sends the current question and up to six recent exchanges with that agent to OpenAI when configured. Guided replies remain available if a generated reply is unavailable.
+
+## Contact form delivery
+
+Visitors can write a message in the form and prepare a draft addressed to `xylo4ai@xyloinc.com`. They can then open the draft and send it from their email app.
+
+To enable sending from the site, set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in `.env.local` or the deployment environment. Use a sender on a domain verified in Resend and restart the app. Messages go to `xylo4ai@xyloinc.com` with the visitor’s email as the reply-to address. The key stays on the server.
 
 ## Verify and build
 

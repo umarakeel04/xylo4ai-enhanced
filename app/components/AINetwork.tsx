@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
+import { solutions } from '../solutions';
 
 // All coordinates are in a small virtual 3D world, not screen pixels.
 type Vec3 = [number, number, number];
 type ScreenPoint = { x: number; y: number; z: number; scale: number };
 const TAU = Math.PI * 2;
-const agents = [
-  { name: 'Analytics', symbol: '▥', color: '#c8f47a', description: 'Turn business data into conversational insights.' },
-  { name: 'Social media', symbol: '✳', color: '#82e8cc', description: 'Simplify content creation and scheduling.' },
-  { name: 'Website chat', symbol: '◎', color: '#9fc7ff', description: 'Help website visitors find answers.' },
-  { name: 'E-commerce', symbol: '◇', color: '#e2c4ff', description: 'Guide shoppers and answer product questions.' },
-];
+const agents = solutions.map(({ shortName, symbol, color, networkDescription }) => ({
+  name: shortName,
+  symbol,
+  color,
+  description: networkDescription,
+}));
 
 function rotate([x, y, z]: Vec3, pitch: number, yaw: number): Vec3 {
   const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -252,7 +253,7 @@ export default function AINetwork() {
 
   return (
     <section className="visual ai-visual" aria-label="Interactive AI solution network">
-      <div className="visual-top"><span><span className="network-live-dot" aria-hidden="true" /> AI SOLUTION STACK</span><span className="network-badge">3D / EXPLORE</span></div>
+      <div className="visual-top"><span><span className="network-live-dot" aria-hidden="true" /> AI SOLUTION NETWORK</span><span className="network-badge">3D VIEW</span></div>
       <div className="network-stage" ref={stageRef}>
         <div className="network-crosshair" aria-hidden="true" />
         {available ? <canvas ref={canvasRef} className={`network-canvas${dragging ? ' is-dragging' : ''}`} width={440} height={330}
@@ -260,7 +261,6 @@ export default function AINetwork() {
           onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd}
           onLostPointerCapture={pointerEnd} onKeyDown={keyboardRotate}>An AI core connected to four business agents.</canvas>
           : <div className="network-fallback" aria-hidden="true">AI</div>}
-        <span className="network-coordinate" aria-hidden="true">01 / CONNECTED INTELLIGENCE</span>
       </div>
       <div className="network-toolbar">
         <span id="network-instructions">Drag to rotate · tap an agent · arrow keys supported</span>

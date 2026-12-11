@@ -1,0 +1,28 @@
+/* Interactive 3D AI network: self-contained and dependency-free. */
+.ai-visual{min-width:0;position:relative;overflow:hidden;padding:20px;background:radial-gradient(ellipse at 50% 36%,#1e3d33 0%,#122324 50%,#101d20 100%);box-shadow:0 24px 75px #0005,inset 0 1px 0 #ffffff0b}
+.ai-visual .visual-top{gap:8px;position:relative;z-index:1;flex-wrap:wrap}
+.visual-top>span:first-child{display:flex;align-items:center;gap:8px}
+.network-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px #c8f47a99}
+.network-badge{border:1px solid #456058;border-radius:5px;padding:3px 7px;color:var(--accent);font-size:9px;white-space:nowrap}
+.network-stage{position:relative;isolation:isolate;height:clamp(260px,30vw,350px);margin:8px -8px 0;overflow:hidden;background-image:linear-gradient(#a9bdb808 1px,transparent 1px),linear-gradient(90deg,#a9bdb808 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(#000 0%,#000 92%,#000d 100%)}
+.network-stage::before{content:'';position:absolute;inset:12% 15%;border:1px solid #829e891a;border-radius:50%;pointer-events:none}
+.network-crosshair{position:absolute;inset:5% 3%;pointer-events:none;background:linear-gradient(90deg,#94bba622,#94bba622) left top/16px 1px no-repeat,linear-gradient(#94bba622,#94bba622) left top/1px 16px no-repeat,linear-gradient(90deg,#94bba622,#94bba622) right bottom/16px 1px no-repeat,linear-gradient(#94bba622,#94bba622) right bottom/1px 16px no-repeat}
+.network-canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-4px}
+.network-canvas.is-dragging{cursor:grabbing}
+.network-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--accent);font-size:58px;font-weight:800}
+.network-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:5px 0 12px;font-size:10px;color:var(--muted)}
+.network-controls{display:flex;gap:6px}
+.network-controls button,.agent-choice{font:inherit;color:var(--text);background:#172b2a;border:1px solid #38534c;border-radius:7px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.network-controls button{min-height:30px;padding:4px 9px;font-size:11px}
+.network-controls button:disabled{cursor:default;opacity:.65}
+.network-controls button:not(:disabled):hover,.agent-choice:hover{border-color:var(--accent);background:#243b32}
+.agent-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.agent-choice{min-height:42px;text-align:left;display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:12px;font-weight:600;white-space:normal}
+.agent-choice span{font-size:18px;line-height:1}
+.agent-choice.selected{border-color:#b6df78;background:#c8f47a13;color:var(--accent)}
+.agent-detail{min-height:58px;margin-top:10px;display:flex;align-items:baseline;gap:8px;padding:10px 11px;border-radius:7px;background:#0d1b1d99;border:1px solid #304443;color:var(--muted);font-size:12px;line-height:1.5}
+.agent-detail p{margin:0}.agent-detail strong{color:var(--text)}
+.agent-detail-dot{width:6px;height:6px;border-radius:50%;flex:none;align-self:flex-start;margin-top:6px}
+.network-canvas:focus-visible,.network-controls button:focus-visible,.agent-choice:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.network-canvas:focus-visible{outline-offset:-4px}
+@media(max-width:800px){.network-stage{height:clamp(260px,65vw,360px)}}
+@media(max-width:520px){.ai-visual{padding:14px}.network-stage{height:270px;margin-inline:-4px}.network-toolbar{font-size:10px}.agent-choice{font-size:11px;padding:8px}.agent-detail{min-height:63px}.network-badge{font-size:8px}.ai-visual .visual-top{font-size:10px}}

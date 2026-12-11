@@ -1,11 +1,122 @@
-import Link from 'next/link';
 import AINetwork from './components/AINetwork';
-const solutions = [
-  {n:'01',name:'Analytics Chat Agent',desc:'Ask questions about your business data and explore insights in natural language.',tag:'Understand your data',symbol:'▥'},
-  {n:'02',name:'Social Media Automation',desc:'Streamline content creation, scheduling and everyday social media workflows.',tag:'Simplify content workflows',symbol:'✳'},
-  {n:'03',name:'Website Chat Agent',desc:'Help visitors find answers, explore your services and connect with your business.',tag:'Engage your visitors',symbol:'◎'},
-  {n:'04',name:'E-commerce Chat Agent',desc:'Guide shoppers toward relevant products and help answer common customer questions.',tag:'Support the shopping journey',symbol:'◇'},
+import Brand from './components/Brand';
+import IndustryCards from './components/IndustryCards';
+import SiteHeader from './components/SiteHeader';
+import SolutionCards from './components/SolutionCards';
+import WorkflowDemo from './components/WorkflowDemo';
+
+const bookingUrl = 'https://outlook.office.com/bookwithme/user/904fda4813fc4320a31f0afa086f4020%40xyloinc.com/meetingtype/J_ebgTJAk0mhvb5DJolhWQ2?anonymous&ismsaljsauthenabled';
+const contactEmail = 'xylo4ai@xyloinc.com';
+
+const benefits = [
+  { title: 'More sales', description: 'Help visitors find the right product or service and qualify incoming leads.' },
+  { title: 'Less manual work', description: 'Automate repetitive tasks so your team has time for work that needs their judgment.' },
+  { title: 'Room to grow', description: 'Handle more routine questions and requests as demand grows.' },
+  { title: 'Clearer decisions', description: 'Ask questions about your data and explore the trends behind the numbers.' },
 ];
-const industries = ['Retail & e-commerce','Education','Healthcare','Real estate','Manufacturing','Financial services'];
-const benefits = [['More sales','Make it easier for customers to discover your offerings.'],['Less manual work','Streamline repetitive tasks and common enquiries.'],['Smarter decisions','Explore business information with conversational tools.']];
-export default function Home(){return <><a className="skip" href="#main">Skip to content</a><header className="header"><div className="wrap nav"><Link className="brand" href="/" aria-label="XYLO4AI home"><span className="mark">✳</span> XYLO<span>4AI</span></Link><nav className="desktop" aria-label="Main navigation"><a href="#solutions">Solutions</a><a href="#benefits">Benefits</a><a href="#industries">Industries</a></nav><a className="button small desktop" href="#contact">Let's talk <span aria-hidden="true">↗</span></a><details className="mobile"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="#solutions">Solutions</a><a href="#benefits">Benefits</a><a href="#industries">Industries</a><a href="#contact">Contact</a></nav></details></div></header><main id="main"><section className="wrap hero"><div><p className="eyebrow"><span className="dot"/> INTELLIGENT BUSINESS AUTOMATION</p><h1>Make AI work<br/>for <em>your business.</em></h1><p className="intro">Connect customers, content and business insights with AI agents designed to simplify everyday work.</p><div className="actions"><a className="button" href="#solutions">Explore AI solutions <span aria-hidden="true">→</span></a><a className="button secondary" href="#contact">Discuss your needs</a></div><p className="note">Four AI solutions. One connected business vision.</p></div><AINetwork /></section><section className="band" id="benefits"><div className="wrap benefit-grid">{benefits.map(([title,desc])=><article key={title}><h2>{title}</h2><p>{desc}</p></article>)}</div></section><section className="wrap section" id="solutions"><p className="eyebrow">01 / SOLUTIONS</p><div className="section-head"><h2>Meet your AI team.</h2><p>Explore the tools that help businesses communicate, automate and understand their data.</p></div><div className="cards">{solutions.map(s=><article className="card" key={s.n}><div className="card-top"><span className="symbol" aria-hidden="true">{s.symbol}</span><span>{s.n}</span></div><h3>{s.name}</h3><p>{s.desc}</p><a href="#contact">{s.tag} <span aria-hidden="true">↗</span></a></article>)}</div></section><section className="industries" id="industries"><div className="wrap section"><p className="eyebrow">02 / APPLICATIONS</p><div className="section-head"><h2>AI for every workflow.</h2><p>Explore potential applications across different business environments.</p></div><div className="industry-grid">{industries.map((i,index)=><div key={i}><span>0{index+1}</span>{i}</div>)}</div></div></section><section className="wrap section" id="contact"><div className="contact"><p className="eyebrow">03 / GET STARTED</p><h2>What could AI do<br/>for your business?</h2><p>Explore the official XYLO4AI website to discuss your needs and learn more about its services.</p><a className="button" href="https://xylo4ai.com/">Visit official website <span aria-hidden="true">↗</span></a></div></section></main><footer className="wrap footer"><a className="brand" href="/">XYLO<span>4AI</span></a><p>Independent landing page concept · Internship practice</p><a href="#main">Back to top ↑</a></footer></>}
+
+export default function Home() {
+  return (
+    <div id="top">
+      <a className="skip" href="#main">Skip to content</a>
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
+        <section className="wrap hero" aria-labelledby="hero-heading">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="dot" aria-hidden="true" /> AI agents for business</p>
+            <h1 id="hero-heading">Put AI to work <em>for your business.</em></h1>
+            <p className="intro">
+              Get answers from your data, keep content moving, and help customers find what they need.
+            </p>
+            <div className="actions">
+              <a className="button" href="#solutions">
+                Explore solutions <span className="arrow-icon" aria-hidden="true" />
+              </a>
+              <a className="button secondary" href="#demo">
+                <span className="play-icon" aria-hidden="true" /> Try the interactive demo
+              </a>
+            </div>
+          </div>
+          <AINetwork />
+        </section>
+
+        <section className="band" id="benefits" aria-label="Business benefits">
+          <div className="wrap benefit-grid">
+            {benefits.map(({ title, description }) => (
+              <article key={title}>
+                <h2>{title}</h2>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap section" id="solutions" aria-labelledby="solutions-heading">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">AI solutions</p>
+              <h2 id="solutions-heading">Meet your AI team.</h2>
+            </div>
+            <p>Explore four AI agents for business analytics, social media, website chat, and e-commerce.</p>
+          </div>
+          <SolutionCards />
+        </section>
+
+        <WorkflowDemo />
+
+        <section className="wrap section" id="industries" aria-labelledby="industries-heading">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Industry use cases</p>
+              <h2 id="industries-heading">AI for every workflow.</h2>
+            </div>
+            <p>See where AI can help, from answering shoppers’ questions to streamlining inventory and reporting.</p>
+          </div>
+          <IndustryCards />
+        </section>
+
+        <section className="wrap section contact-section" id="contact" aria-labelledby="contact-heading">
+          <div className="contact">
+            <div className="contact-copy">
+              <p className="eyebrow">Get in touch</p>
+              <h2 id="contact-heading">What could AI do for your business?</h2>
+              <p>Bring one workflow you’d like to improve. The XYLO4AI team can help you explore where to start.</p>
+              <a className="button" href={bookingUrl}>
+                Book a free demo <span className="arrow-icon" aria-hidden="true" />
+              </a>
+            </div>
+            <address className="contact-details">
+              <h3>Contact XYLO4AI</h3>
+              <a href={`mailto:${contactEmail}`}>
+                <span>Email</span>
+                {contactEmail}
+              </a>
+              <a href="tel:+919791135646">
+                <span>India</span>
+                +91 97911 35646
+              </a>
+              <a href="tel:+12233121415">
+                <span>United States</span>
+                +1 (223) 312-1415
+              </a>
+            </address>
+          </div>
+        </section>
+      </main>
+
+      <footer className="wrap footer">
+        <div className="footer-brand">
+          <Brand />
+          <p>Independent website redesign for XYLO4AI</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <a href="#solutions">Solutions</a>
+          <a href="#demo">Demo</a>
+          <a href="#industries">Industries</a>
+          <a href="https://xylo4ai.com/">Official website</a>
+        </nav>
+        <a className="back-to-top" href="#top">Back to top <span className="arrow-icon" aria-hidden="true" /></a>
+      </footer>
+    </div>
+  );
+}

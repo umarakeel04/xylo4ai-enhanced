@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { HISTORY_LIMIT, QUESTION_LIMIT, type ChatReply, type ChatTurn } from '../demo-chat';
 import type { Solution } from '../solutions';
+import { demoSteps } from '../visual-workflows';
 import { workflowExamples } from '../workflow-examples';
+import ModelViewer from './ModelViewer';
 import styles from './WorkflowDemo.module.css';
 
 type CompletedTurn = ChatTurn & Pick<ChatReply, 'mode'>;
@@ -18,6 +20,7 @@ export default function AgentChat({ agent, active }: { agent: Solution; active: 
   const transcript = useRef<HTMLDivElement>(null);
   const inputId = `demo-question-${agent.id}`;
   const examples = workflowExamples[agent.id];
+  const demoStep = pending ? 1 : turns.length && !error ? 2 : 0;
 
   useEffect(() => () => request.current?.abort(), []);
 
@@ -157,6 +160,24 @@ export default function AgentChat({ agent, active }: { agent: Solution; active: 
           {error && <p className={styles.chatError} role="alert">{error}</p>}
         </form>
       </div>
+      {active && (
+        <div className={styles.requestFlow}>
+          <h4>Your question in 3D</h4>
+          <ModelViewer
+            id="demo"
+            name={`${agent.shortName} request`}
+            color={agent.color}
+            steps={demoSteps}
+            selected={demoStep}
+            compact
+          />
+          <ol className={styles.requestSteps} aria-label="Demo request progress">
+            {demoSteps.map(({ title, description }, index) => (
+              <li key={title} aria-current={index === demoStep ? 'step' : undefined} title={description}>{title}</li>
+            ))}
+          </ol>
+        </div>
+      )}
     </>
   );
 }

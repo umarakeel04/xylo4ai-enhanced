@@ -68,13 +68,17 @@
 .panel {
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+  grid-template-rows: auto 1fr;
   gap: 18px;
   padding: clamp(14px, 3vw, 32px);
 }
 
 .panel[hidden] { display: none; }
 
-.prompts { padding: clamp(6px, 1.4vw, 14px); }
+.prompts {
+  grid-area: 1 / 1;
+  padding: clamp(6px, 1.4vw, 14px);
+}
 
 .prompts h3 {
   margin-bottom: 8px;
@@ -128,8 +132,49 @@
   cursor: default;
 }
 
+.requestFlow {
+  grid-area: 2 / 1;
+  align-self: start;
+  margin-inline: clamp(6px, 1.4vw, 14px);
+  overflow: hidden;
+  border: 1px solid #344f47;
+  border-radius: 11px;
+  background: #122121;
+}
+
+.requestFlow h4 { padding: 9px 11px; font-size: 13px; }
+
+.requestSteps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 7px;
+  gap: 4px;
+  border-top: 1px solid #344f47;
+  list-style: none;
+  text-align: center;
+}
+
+.requestSteps li {
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.requestSteps [aria-current='step'] {
+  border-color: color-mix(in srgb, var(--demo-accent) 55%, #344f47);
+  background: color-mix(in srgb, var(--demo-accent) 11%, #122121);
+  color: var(--demo-accent);
+}
+
 .conversation {
+  display: flex;
   min-width: 0;
+  flex-direction: column;
+  grid-area: 1 / 2 / 3;
   border: 1px solid #344f47;
   border-radius: 13px;
   background: radial-gradient(ellipse at 0% 95%, #192e28, transparent 70%), #0c1618;
@@ -158,6 +203,7 @@
 
 .transcript {
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
   gap: 12px;
   height: 295px;
@@ -246,7 +292,9 @@
 .chatError { color: #ffb1a8; }
 
 @media (max-width: 700px) {
-  .panel { grid-template-columns: 1fr; gap: 14px; }
+  .panel { grid-template-columns: 1fr; grid-template-rows: auto; gap: 14px; }
+  .prompts, .conversation, .requestFlow { grid-area: auto; }
+  .requestFlow { margin-inline: 0; }
   .prompts p { max-width: 46ch; }
   .prompts h4 { margin-top: 14px; }
   .transcript { height: 225px; }

@@ -1,4 +1,5 @@
 import AINetwork from './components/AINetwork';
+import AboutSection from './components/AboutSection';
 import ContactSection from './components/ContactSection';
 import IndustryCards from './components/IndustryCards';
 import SolutionCards from './components/SolutionCards';
@@ -43,6 +44,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <AboutSection />
 
       <section className="wrap section" id="solutions" aria-labelledby="solutions-heading">
         <div className="section-head">

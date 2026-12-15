@@ -3,24 +3,21 @@ import ContactForm from './ContactForm';
 
 const bookingUrl = 'https://outlook.office.com/bookwithme/user/904fda4813fc4320a31f0afa086f4020%40xyloinc.com/meetingtype/J_ebgTJAk0mhvb5DJolhWQ2?anonymous&ismsaljsauthenabled';
 
-export default function ContactSection({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? 'h1' : 'h2';
-  const DetailsHeading = standalone ? 'h2' : 'h3';
-
+export default function ContactSection() {
   return (
-    <section className={standalone ? 'wrap section' : 'wrap section contact-section'} id="contact" aria-labelledby="contact-heading">
+    <section className="wrap section contact-section" id="contact" aria-labelledby="contact-heading">
       <div className="contact">
         <div>
           <div className="contact-copy">
-            {!standalone && <p className="eyebrow">Get in touch</p>}
-            <Heading id="contact-heading">{standalone ? 'Contact Us' : 'What could AI do for your business?'}</Heading>
+            <p className="eyebrow">Get in touch</p>
+            <h2 id="contact-heading">What could AI do for your business?</h2>
             <p>Bring one workflow you’d like to improve. The XYLO4AI team can help you explore where to start.</p>
             <a className="button" href={bookingUrl}>
               Book a free demo <span className="arrow-icon" aria-hidden="true" />
             </a>
           </div>
           <div className="contact-details">
-            <DetailsHeading>Contact XYLO4AI</DetailsHeading>
+            <h3>Contact XYLO4AI</h3>
             <address>
               <a href={`mailto:${CONTACT_EMAIL}`}>
                 <span>Email</span>
@@ -37,7 +34,7 @@ export default function ContactSection({ standalone = false }: { standalone?: bo
             </address>
           </div>
         </div>
-        <ContactForm heading={DetailsHeading} />
+        <ContactForm />
       </div>
     </section>
   );

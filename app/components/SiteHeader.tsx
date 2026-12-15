@@ -1,21 +1,32 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useRef } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import Brand from './Brand';
 
 const navigation = [
-  { href: '/', title: 'Home' },
-  { href: '/about', title: 'About' },
+  { href: '/#top', title: 'Home' },
+  { href: '/#about', title: 'About' },
   { href: '/#solutions', title: 'Solutions' },
   { href: '/#demo', title: 'Interactive demo' },
   { href: '/#industries', title: 'Industries' },
 ];
-const contact = { href: '/contact', title: 'Contact Us' };
+const contact = { href: '/#contact', title: 'Contact Us' };
+
+function subscribeToHash(callback: () => void) {
+  window.addEventListener('hashchange', callback);
+  return () => window.removeEventListener('hashchange', callback);
+}
+
+function currentSection() {
+  const { pathname, hash } = window.location;
+  if (pathname !== '/') return '';
+  if (hash.startsWith('#demo-')) return '/#demo';
+  if (hash === '#lets-talk') return contact.href;
+  return `/${hash || '#top'}`;
+}
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const activeSection = useSyncExternalStore(subscribeToHash, currentSection, () => '/#top');
   const menu = useRef<HTMLDetailsElement>(null);
 
   function closeMenu() {
@@ -29,12 +40,12 @@ export default function SiteHeader() {
         <nav className="desktop-nav" aria-label="Main navigation">
           <div className="desktop-nav-links">
             {navigation.map(({ href, title }) => (
-              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{title}</Link>
+              <a key={href} href={href} aria-current={activeSection === href ? 'location' : undefined}>{title}</a>
             ))}
           </div>
-          <Link className="button small desktop-cta" href={contact.href} aria-current={pathname === contact.href ? 'page' : undefined}>
+          <a className="button small desktop-cta" href={contact.href} aria-current={activeSection === contact.href ? 'location' : undefined}>
             {contact.title} <span className="arrow-icon" aria-hidden="true" />
-          </Link>
+          </a>
         </nav>
         <details
           className="mobile-nav"
@@ -49,9 +60,9 @@ export default function SiteHeader() {
           <summary>Menu <span className="menu-icon" aria-hidden="true" /></summary>
           <nav aria-label="Mobile navigation">
             {[...navigation, contact].map(({ href, title }) => (
-              <Link key={href} href={href} onClick={closeMenu} aria-current={pathname === href ? 'page' : undefined}>
+              <a key={href} href={href} onClick={closeMenu} aria-current={activeSection === href ? 'location' : undefined}>
                 {title}
-              </Link>
+              </a>
             ))}
           </nav>
         </details>

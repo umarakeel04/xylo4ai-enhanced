@@ -5,13 +5,6 @@ import IndustryCards from './components/IndustryCards';
 import SolutionCards from './components/SolutionCards';
 import WorkflowDemo from './components/WorkflowDemo';
 
-const benefits = [
-  { title: 'More sales', description: 'Help visitors find the right product or service and qualify incoming leads.' },
-  { title: 'Less manual work', description: 'Automate repetitive tasks so your team has time for work that needs their judgment.' },
-  { title: 'Room to grow', description: 'Handle more routine questions and requests as demand grows.' },
-  { title: 'Clearer decisions', description: 'Ask questions about your data and explore the trends behind the numbers.' },
-];
-
 export default function Home() {
   return (
     <>
@@ -32,17 +25,6 @@ export default function Home() {
           </div>
         </div>
         <AINetwork />
-      </section>
-
-      <section className="band" id="benefits" aria-label="Business benefits">
-        <div className="wrap benefit-grid">
-          {benefits.map(({ title, description }) => (
-            <article key={title}>
-              <h2>{title}</h2>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
       </section>
 
       <AboutSection />

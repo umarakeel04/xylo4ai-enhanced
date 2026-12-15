@@ -16,13 +16,19 @@ Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C
 ## Explore the site
 
 - **Home** (`/#top`) introduces XYLO4AI and links to the main sections.
-- **About** (`/#about`) explains what XYLO4AI does and links to the solutions and contact sections.
+- **About** (`/#about`) explains what XYLO4AI does and lets visitors reveal four workflow examples.
 - **Solutions** (`/#solutions`) displays the four AI agents. Each card links to its matching demo.
 - **Interactive demo** (`/#demo`) accepts typed questions and offers two optional example prompts per agent. Each agent has its own conversation.
 - **Industries** (`/#industries`) presents use cases in retail and e-commerce, education, healthcare, real estate, manufacturing, and financial services.
 - **Contact Us** (`/#contact`) includes the “Let’s Talk” message form, official booking page, and published contact details.
 
-Drag the 3D network to rotate it, choose one of the four agents, or focus the canvas and use the arrow keys. The pause and reset controls are available above the agent buttons. The site respects the system reduced-motion preference.
+## How the 3D effects work
+
+- **Canvas projection.** The default Network view stores points as `(x, y, z)`, rotates them, and uses their depth to calculate their size and position on a 2D canvas. See [canvas-network.ts](app/components/network/canvas-network.ts).
+- **Three.js and WebGL.** Select **3D core** in the hero to load the processor model. Three.js renders meshes, lights, and materials through WebGL. A perspective camera controls depth, and raycasting selects the agent under the pointer. See [core-network.ts](app/components/network/core-network.ts).
+- **CSS 3D transforms.** Hover over a solution or industry card. `perspective` sets the viewing distance, `rotateX` and `rotateY` tilt the card, and `translateZ` lifts the artwork and text onto separate planes. Pointer coordinates also position the highlight. See [ScrollCardGrid.tsx](app/components/ScrollCardGrid.tsx) and [IllustratedCards.module.css](app/components/IllustratedCards.module.css).
+
+Drag either hero view or focus its canvas and use the arrow keys to rotate. Select an agent to see its details. Pause and Reset are available above the agent buttons. With reduced motion enabled, the hero stays still until you rotate it and cards skip pointer tilt. Devices without WebGL can use the Network view.
 
 ## Demo replies
 

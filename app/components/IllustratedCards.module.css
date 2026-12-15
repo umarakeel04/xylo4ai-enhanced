@@ -15,9 +15,9 @@
 
 .card {
   --card-accent: var(--accent);
+  position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--card-accent) 24%, var(--bg));
   border-radius: 18px;
   background: color-mix(in srgb, var(--card-accent) 4%, var(--bg));
@@ -25,7 +25,7 @@
   transition:
     border-color .25s ease,
     box-shadow .25s ease,
-    transform .25s ease,
+    transform var(--tilt-duration, .28s) ease-out,
     opacity var(--reveal-duration, .48s) ease var(--reveal-delay, 0ms),
     translate var(--reveal-duration, .48s) cubic-bezier(.2, .65, .25, 1) var(--reveal-delay, 0ms);
 }
@@ -57,6 +57,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 17px 17px 0 0;
   aspect-ratio: 19 / 10;
   background: radial-gradient(ellipse at 50% 75%, color-mix(in srgb, var(--card-accent) 22%, var(--bg)), var(--bg) 75%);
 }
@@ -202,12 +203,53 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .card[data-variant="solution"]:hover {
-    transform: translateY(-3px);
+  .motionSlot {
+    perspective: 1050px;
   }
 
-  .card:hover img {
-    transform: scale(1.025);
+  .card {
+    transform-style: preserve-3d;
+  }
+
+  .card::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      circle at var(--light-x, 50%) var(--light-y, 50%),
+      color-mix(in srgb, var(--card-accent) 19%, transparent),
+      transparent 54%
+    );
+    opacity: 0;
+    transform: translateZ(15px);
+    transition: opacity .25s ease;
+    pointer-events: none;
+    content: '';
+  }
+
+  .card > :is(.visual, .content) {
+    transition: transform .26s ease;
+  }
+
+  .motionSlot[data-card-tilt] > .card {
+    --tilt-duration: .11s;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  }
+
+  .motionSlot[data-card-tilt] > .card::after {
+    opacity: 1;
+  }
+
+  .motionSlot[data-card-tilt] .visual {
+    transform: translateZ(11px);
+  }
+
+  .motionSlot[data-card-tilt] .content {
+    transform: translateZ(7px);
+  }
+
+  .motionSlot[data-card-tilt] img {
+    transform: scale(1.04);
   }
 }
 

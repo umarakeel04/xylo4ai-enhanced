@@ -15,7 +15,7 @@ type Notice =
   | { type: 'draft'; href: string }
   | { type: 'error'; message: string; href?: string };
 
-export default function ContactForm() {
+export default function ContactForm({ heading: Heading }: { heading: 'h2' | 'h3' }) {
   const [delivery, setDelivery] = useState<ContactDelivery | null>(null);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -107,7 +107,7 @@ export default function ContactForm() {
       onChange={() => setNotice(null)}
     >
       <div className={styles.heading}>
-        <h3 id="lets-talk-heading">Let’s Talk</h3>
+        <Heading id="lets-talk-heading">Let’s Talk</Heading>
         <p>Tell us what you’d like to work on.</p>
       </div>
 

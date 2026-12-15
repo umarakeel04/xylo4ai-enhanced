@@ -8,7 +8,7 @@
   background: #0d1919c9;
 }
 
-.heading h3 {
+.heading :is(h2, h3) {
   margin-bottom: 4px;
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 720;

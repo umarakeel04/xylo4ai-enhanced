@@ -15,10 +15,12 @@ Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C
 
 ## Explore the site
 
+- **Home** (`/`) introduces XYLO4AI and links to the main sections.
+- **About** (`/about`) explains what XYLO4AI does and links to each agent’s demo.
 - **Solutions** (`/#solutions`) displays the four AI agents. Each card links to its matching demo.
 - **Interactive demo** (`/#demo`) accepts typed questions and offers two optional example prompts per agent. Each agent has its own conversation.
 - **Industries** (`/#industries`) presents use cases in retail and e-commerce, education, healthcare, real estate, manufacturing, and financial services.
-- **Get in touch** (`/#contact`) includes the “Let’s Talk” message form, official booking page, and published contact details.
+- **Contact Us** (`/contact`) includes the “Let’s Talk” message form, official booking page, and published contact details.
 
 Drag the 3D network to rotate it, choose one of the four agents, or focus the canvas and use the arrow keys. The pause and reset controls are available above the agent buttons. The site respects the system reduced-motion preference.
 

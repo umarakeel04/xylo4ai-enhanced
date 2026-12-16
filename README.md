@@ -24,6 +24,15 @@ Open [http://localhost:3000](http://localhost:3000). Stop the server with Ctrl+C
 
 Drag the 3D network to rotate it, choose one of the four agents, or focus the canvas and use the arrow keys. The pause and reset controls are available above the agent buttons. The site respects the system reduced-motion preference.
 
+## Page experience
+
+- Sticky header that tightens on scroll, with a reading-progress bar and a scroll-spy underline on the current section.
+- Hero with animated headline, grid backdrop, count-up stats and a scroll cue.
+- Scroll-reveal on section headings and step cards, and a cursor spotlight on cards (disabled for reduced motion).
+- A "How it works" section, a full footer, a floating back-to-top button, a favicon and Open Graph metadata.
+
+The hero stats use facts from this page (4 agents, 6 industries). Replace them with real customer or results numbers once you have verified ones.
+
 ## 3D objects
 
 Every illustration is now a live WebGL object (Three.js, built from code, no model files) that matches its topic:

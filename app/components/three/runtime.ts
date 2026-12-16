@@ -107,8 +107,8 @@ export function mount(container: HTMLElement, opts: MountOptions): Handle {
   function fit() {
     if (!w || !h) return;
     const aspect = w / h, th = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const horiz = Math.hypot(size.x, size.z * .8) * .9, vert = size.y + Math.min(size.x, size.z) * .28;
-    const dist = Math.max(vert / 2 / th, horiz / 2 / (th * aspect)) * 1.02 + size.z * .3;
+    const horiz = Math.hypot(size.x, size.z * .8) * .92, vert = size.y * 1.1 + Math.min(size.x, size.z) * .3;
+    const dist = Math.max(vert / 2 / th, horiz / 2 / (th * aspect)) * 1.08 + size.z * .3;
     const el = .2;
     camera.position.set(0, Math.sin(el) * dist, Math.cos(el) * dist);
     camera.lookAt(0, 0, 0);

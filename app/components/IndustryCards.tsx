@@ -3,7 +3,7 @@ import type { SceneId } from './three/scenes';
 import ScrollCardGrid from './ScrollCardGrid';
 import styles from './IllustratedCards.module.css';
 
-const industries: { id: SceneId; name: string; description: string }[] = [
+export const industries: { id: SceneId; name: string; description: string }[] = [
   {
     id: 'retail',
     name: 'Retail & e-commerce',

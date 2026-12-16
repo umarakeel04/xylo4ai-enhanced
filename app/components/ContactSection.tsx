@@ -17,6 +17,13 @@ export default function ContactSection() {
               Book a free demo <span className="arrow-icon" aria-hidden="true" />
             </a>
           </div>
+          <div className="contact-globe" aria-hidden="true">
+            <Scene3D scene="globe" accent="#c8f47a" />
+            <span className="contact-globe-hint">Drag to spin the globe</span>
+          </div>
+        </div>
+        <div className="contact-side">
+          <ContactForm />
           <div className="contact-details">
             <h3>Contact XYLO4AI</h3>
             <address>
@@ -33,13 +40,6 @@ export default function ContactSection() {
                 +1 (223) 312-1415
               </a>
             </address>
-          </div>
-        </div>
-        <div className="contact-side">
-          <ContactForm />
-          <div className="contact-globe" aria-hidden="true">
-            <Scene3D scene="globe" accent="#c8f47a" />
-            <span className="contact-globe-hint">Drag to spin the globe</span>
           </div>
         </div>
       </div>

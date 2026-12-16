@@ -42,7 +42,7 @@ export default function AboutSection() {
 
         <div className={styles.grid} id="benefits">
           {benefits.map(({ id, title, description, example }) => (
-            <details className={`${styles.card} ${styles[id]}`} name="business-benefits" key={id} data-scene-host>
+            <details className={`${styles.card} ${styles[id]}`} name="business-benefits" key={id} data-scene-host data-spotlight>
               <summary
                 className={styles.summary}
                 aria-labelledby={`benefit-${id}-title benefit-${id}-label`}

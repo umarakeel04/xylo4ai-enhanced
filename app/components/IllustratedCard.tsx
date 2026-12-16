@@ -23,7 +23,7 @@ export default function IllustratedCard({
   children,
 }: IllustratedCardProps) {
   return (
-    <article className={styles.card} data-card={id} data-variant={variant} data-scene-host>
+    <article className={styles.card} data-card={id} data-variant={variant} data-scene-host data-spotlight>
       <div className={styles.visual}>
         {/* The 2D illustration is the fallback; the interactive 3D object replaces it once WebGL is ready. */}
         <Scene3D scene={id} accent={sceneAccent[id]} fallback={<Image {...image} alt="" unoptimized />} />

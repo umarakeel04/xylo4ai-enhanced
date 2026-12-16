@@ -1,12 +1,19 @@
-import type { Metadata } from 'next';
-import Brand from './components/Brand';
+import type { Metadata, Viewport } from 'next';
+import Footer from './components/Footer';
+import PageEffects from './components/PageEffects';
 import SiteHeader from './components/SiteHeader';
 import './globals.css';
 
+const description = 'Explore XYLO4AI agents for analytics, social media, website chat, and e-commerce. Ask a demo agent a question and explore industry use cases.';
+
 export const metadata: Metadata = {
   title: 'XYLO4AI | AI agents for business',
-  description: 'Explore XYLO4AI agents for analytics, social media, website chat, and e-commerce. Ask a demo agent a question and explore industry use cases.',
+  description,
+  openGraph: { title: 'XYLO4AI | AI agents for business', description, type: 'website', siteName: 'XYLO4AI' },
+  twitter: { card: 'summary', title: 'XYLO4AI | AI agents for business', description },
 };
+
+export const viewport: Viewport = { themeColor: '#0c1415', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -16,19 +23,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <a className="skip" href="#main">Skip to content</a>
           <SiteHeader />
           <main id="main" tabIndex={-1}>{children}</main>
-          <footer className="wrap footer">
-            <div className="footer-brand">
-              <Brand />
-              <p>Independent website redesign for XYLO4AI</p>
-            </div>
-            <nav aria-label="Footer navigation">
-              <a href="/#solutions">Solutions</a>
-              <a href="/#demo">Demo</a>
-              <a href="/#industries">Industries</a>
-              <a href="https://xylo4ai.com/">Official website</a>
-            </nav>
-            <a className="back-to-top" href="#top">Back to top <span className="arrow-icon" aria-hidden="true" /></a>
-          </footer>
+          <Footer />
+          <PageEffects />
         </div>
       </body>
     </html>

@@ -269,14 +269,14 @@ export const websiteChat: SceneFactory = (a) => {
   add(root, rbox(1.5, .18, .06, .05, glass(a, .5)), .5, 1.2, -.08);
 
   const b1 = pivot(root, -.7, .45, .35);
-  b1.add(rbox(2.2, 1.15, .24, .4, glass(a, .7, { emissiveIntensity: .55 })));
-  add(b1, tail(glass(a, .7, { emissiveIntensity: .55 }), .3), -.7, -.7, 0);
+  b1.add(rbox(2.2, 1.15, .24, .4, solid(lerpColor(a, '#1b3b78', .45), { roughness: .35, metalness: .05, emissive: a, emissiveIntensity: .22 })));
+  add(b1, tail(solid(lerpColor(a, '#1b3b78', .45), { roughness: .35, metalness: .05, emissive: a, emissiveIntensity: .22 }), .3), -.7, -.7, 0);
   const dots = [0, 1, 2].map(i => add(b1, ball(.11, glow('#ffffff', 1.6)), -.4 + i * .4, 0, .14));
   const b2 = pivot(root, .95, -.5, .65);
-  b2.add(rbox(1.9, 1.0, .22, .36, glass(a, .85, { emissiveIntensity: .8 })));
-  add(b2, tail(glass(a, .85, { emissiveIntensity: .8 }), .26), .62, -.62, 0);
-  add(b2, box(1.3, .08, .04, glow(a, 1)), -.05, .17, .13);
-  add(b2, box(.9, .08, .04, glow(a, .7)), -.25, -.08, .13);
+  b2.add(rbox(1.9, 1.0, .22, .36, solid(a, { roughness: .3, metalness: .05, emissive: a, emissiveIntensity: .35 })));
+  add(b2, tail(solid(a, { roughness: .3, metalness: .05, emissive: a, emissiveIntensity: .35 }), .26), .62, -.62, 0);
+  add(b2, box(1.3, .08, .04, solid(0x1b3b78)), -.05, .17, .13);
+  add(b2, box(.9, .08, .04, solid(0x1b3b78)), -.25, -.08, .13);
   const cursor = add(root, box(.06, .28, .04, glow('#ffffff', 2)), -1.75, -.95, -.05);
   return {
     root, sway: .4, yaw: -.18,

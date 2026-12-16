@@ -15,9 +15,9 @@
 
 .card {
   --card-accent: var(--accent);
-  position: relative;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--card-accent) 24%, var(--bg));
   border-radius: 18px;
   background: color-mix(in srgb, var(--card-accent) 4%, var(--bg));
@@ -25,7 +25,7 @@
   transition:
     border-color .25s ease,
     box-shadow .25s ease,
-    transform var(--tilt-duration, .28s) ease-out,
+    transform .25s ease,
     opacity var(--reveal-duration, .48s) ease var(--reveal-delay, 0ms),
     translate var(--reveal-duration, .48s) cubic-bezier(.2, .65, .25, 1) var(--reveal-delay, 0ms);
 }
@@ -57,7 +57,6 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 17px 17px 0 0;
   aspect-ratio: 19 / 10;
   background: radial-gradient(ellipse at 50% 75%, color-mix(in srgb, var(--card-accent) 22%, var(--bg)), var(--bg) 75%);
 }
@@ -79,6 +78,34 @@
   object-fit: cover;
   object-position: center 45%;
   transition: transform .45s ease;
+}
+
+.hint {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
+  border-radius: 99px;
+  background: #0c1415b3;
+  color: var(--card-accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+
+.card:is(:hover, :focus-within) .hint {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .hint { display: none; }
 }
 
 .content {
@@ -203,53 +230,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .motionSlot {
-    perspective: 1050px;
+  .card[data-variant="solution"]:hover {
+    transform: translateY(-3px);
   }
 
-  .card {
-    transform-style: preserve-3d;
-  }
-
-  .card::after {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      circle at var(--light-x, 50%) var(--light-y, 50%),
-      color-mix(in srgb, var(--card-accent) 19%, transparent),
-      transparent 54%
-    );
-    opacity: 0;
-    transform: translateZ(15px);
-    transition: opacity .25s ease;
-    pointer-events: none;
-    content: '';
-  }
-
-  .card > :is(.visual, .content) {
-    transition: transform .26s ease;
-  }
-
-  .motionSlot[data-card-tilt] > .card {
-    --tilt-duration: .11s;
-    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  }
-
-  .motionSlot[data-card-tilt] > .card::after {
-    opacity: 1;
-  }
-
-  .motionSlot[data-card-tilt] .visual {
-    transform: translateZ(11px);
-  }
-
-  .motionSlot[data-card-tilt] .content {
-    transform: translateZ(7px);
-  }
-
-  .motionSlot[data-card-tilt] img {
-    transform: scale(1.04);
+  .card:hover img {
+    transform: scale(1.025);
   }
 }
 

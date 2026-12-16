@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL } from '../contact';
 import ContactForm from './ContactForm';
+import Scene3D from './Scene3D';
 
 const bookingUrl = 'https://outlook.office.com/bookwithme/user/904fda4813fc4320a31f0afa086f4020%40xyloinc.com/meetingtype/J_ebgTJAk0mhvb5DJolhWQ2?anonymous&ismsaljsauthenabled';
 
@@ -34,7 +35,13 @@ export default function ContactSection() {
             </address>
           </div>
         </div>
-        <ContactForm />
+        <div className="contact-side">
+          <ContactForm />
+          <div className="contact-globe" aria-hidden="true">
+            <Scene3D scene="globe" accent="#c8f47a" />
+            <span className="contact-globe-hint">Drag to spin the globe</span>
+          </div>
+        </div>
       </div>
     </section>
   );

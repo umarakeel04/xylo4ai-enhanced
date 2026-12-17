@@ -67,3 +67,15 @@ npm start
 ```
 
 The app uses React, TypeScript, Next.js, and local assets. The demo uses a built-in Next.js server route and fictional business data. Geist is bundled under the SIL Open Font License in `public/fonts/OFL.txt`.
+
+## Build for Codex Sites
+
+The [public XYLO4AI site](https://xylo4ai-enhanced.nettedhaven258.chatgpt.site) runs on a Cloudflare Worker. The hosting build packages the Next.js homepage, its assets, and the demo and contact API routes.
+
+```sh
+npm ci
+npm run build:site
+tar -cf dist/xylo4ai-site.tar .openai/hosting.json dist/server/index.js
+```
+
+Publish the archive through Codex Sites with the matching commit in the Site's source repository. Configure any optional API credentials as runtime secrets in Codex Sites.
